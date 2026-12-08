@@ -28,8 +28,8 @@ github.com/stretchr/testify v1.11.1 h1:7s2iGBzp5EwR7/aIZr8ao5+dra3wiQyKjjFuvgVKu
 github.com/stretchr/testify v1.11.1/go.mod h1:wZwfW3scLgRK+23gO65QZefKpKQRnfz6sD981Nm4B6U=
 github.com/wailsapp/wails/v3 v3.0.0 h1:lBe89kFu23bVz1dc1H9v0srkHQgWsy7BAKpH4sLQuDw=
 github.com/wailsapp/wails/v3 v3.0.0/go.mod h1:U3p3/QfSer2XxXM3XWhwis9O7LvvuNKN/AcGoEFD+K8=
-github.com/yarkovaleksei/go-desktop-kit v0.1.1 h1:nLOKPumiEEkE+RCOiRQYsUItDvO/tw1mdswkmPrtsvM=
-github.com/yarkovaleksei/go-desktop-kit v0.1.1/go.mod h1:SXxKijNcb9VxPg8zglCPLsx83lLkp0SWJT0rrKnr3LI=
+github.com/yarkovaleksei/go-desktop-kit v0.1.2 h1:iq7jZRNOu5h4O3KP2iWJzgIAo4xmQW3JRaupxpRWv1o=
+github.com/yarkovaleksei/go-desktop-kit v0.1.2/go.mod h1:SXxKijNcb9VxPg8zglCPLsx83lLkp0SWJT0rrKnr3LI=
 golang.org/x/exp/typeparams v0.0.0-20260112195511-716be5621a96 h1:RMc8anw0hCPcg5CZYN2PEQ8nMwosk461R6vFwPrCFVg=
 golang.org/x/exp/typeparams v0.0.0-20260112195511-716be5621a96/go.mod h1:4Mzdyp/6jzw9auFDJ3OMF5qksa7UvPnzKqTVGcb04ms=
 golang.org/x/mod v0.41.0 h1:qJmnOUb4YB+FsEuM3HcWucdZASCPGhsX6uljO6pog0c=

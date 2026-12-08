@@ -12,7 +12,7 @@
 - Поставки: строка `contents` в `build/linux/nfpm/nfpm.yaml` (`/usr/bin/<имя>`); копия в `.app/Contents/MacOS` в `build/darwin/Taskfile.yml`; файл в установщике `build/windows/nsis/project.nsi`. В AppImage — в `usr/bin` AppDir в `build/linux/appimage/finalize.sh`.
 - Строка пакета в `internal/repodocs/areas.go` и `wails3 task docs:map`.
 
-Пакеты go-desktop-kit: [appdirs](https://github.com/yarkovaleksei/go-desktop-kit/tree/v0.1.1/appdirs), [applog](https://github.com/yarkovaleksei/go-desktop-kit/tree/v0.1.1/applog) — свой файл журнала второй программы.
+Пакеты go-desktop-kit: [appdirs](https://github.com/yarkovaleksei/go-desktop-kit/tree/v0.1.2/appdirs), [applog](https://github.com/yarkovaleksei/go-desktop-kit/tree/v0.1.2/applog) — свой файл журнала второй программы.
 
 ## На что смотреть в образцах
 
