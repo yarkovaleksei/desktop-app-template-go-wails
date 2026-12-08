@@ -103,7 +103,8 @@ tasks:
       PACKAGE_SMOKE_APP: '{{.APP_NAME}}'
       PACKAGE_SMOKE_PRODUCT: '{{.PRODUCT_NAME}}'
     cmds:
-      - '{{if eq OS "windows"}}python{{else}}python3{{end}} scripts/smoke-package.py'
+      # В перенаправленном выводе Windows Python может выбрать cp1252.
+      - '{{if eq OS "windows"}}python{{else}}python3{{end}} -X utf8 scripts/smoke-package.py'
 
   smoke:desktop:
     summary: Linux — запустить окно как из меню, через пользовательский systemd (BIN — по умолчанию /usr/bin/desktop-app, SECONDS — 8)
