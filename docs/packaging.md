@@ -64,11 +64,11 @@
 
 ## Windows
 
-Установщик NSIS ставит приложение без прав администратора (`INSTALL_SCOPE=user`), в ресурсах — числовая версия. Переносимый exe — один файл без установки. Сценарий установщика — `build/windows/nsis/project.nsi`, манифест и сведения о файле — `build/windows/`. Запуск окна на Windows проверяет smoke в CI; установка и обновление на Windows не проверены.
+Установщик NSIS ставит приложение без прав администратора (`INSTALL_SCOPE=user`), в ресурсах — числовая версия. Переносимый exe — один файл без установки. Сценарий установщика — `build/windows/nsis/project.nsi`, манифест и сведения о файле — `build/windows/`. Тихую установку и запуск обоих форматов проверяет [package-smoke](ci.md#package-smoke). Ручная установка и обновление проверяются отдельно.
 
 ## macOS
 
-Универсальный `desktop-app.app` (arm64 и amd64) с ad-hoc подписью в образе dmg; минимальная версия macOS — 12.0. Версия записывается в `CFBundleShortVersionString` и `CFBundleVersion` при сборке; шаблоны — `build/darwin/Info.plist` и `build/darwin/Info.dev.plist`. Собирается только на macOS. Запуск окна на macOS проверяет smoke в CI; установка из dmg и обновление не проверены.
+Универсальный `desktop-app.app` (arm64 и amd64) с ad-hoc подписью в образе dmg; минимальная версия macOS — 12.0. Версия записывается в `CFBundleShortVersionString` и `CFBundleVersion` при сборке; шаблоны — `build/darwin/Info.plist` и `build/darwin/Info.dev.plist`. Собирается только на macOS. Монтирование dmg и запуск скопированного приложения проверяет [package-smoke](ci.md#package-smoke). Ручная установка через Finder и обновление проверяются отдельно.
 
 ## Подписи нет
 

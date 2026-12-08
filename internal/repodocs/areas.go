@@ -49,8 +49,8 @@ var Areas = []kitdocs.Area{
 		Docs:     []string{"docs/packaging.md", "docs/release.md", "docs/ci.md"},
 		Packages: []string{"scripts/icon"},
 		Paths: []string{
-			"Taskfile.yml", "build", "scripts/smoke-desktop.sh",
-			".github/workflows/check.yml", ".github/workflows/release.yml",
+			"Taskfile.yml", "build", "scripts/smoke-desktop.sh", "scripts/smoke-package.py",
+			".github/workflows/check.yml", ".github/workflows/release.yml", ".github/workflows/package-smoke.yml",
 		},
 	},
 	{

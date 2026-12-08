@@ -95,6 +95,16 @@ tasks:
         grep -q '"passed": true' "{{.SMOKE_DIR}}/report.json"
       - echo "smoke пройден, отчёт {{.SMOKE_DIR}}/report.json"
 
+  smoke:package:
+    summary: Установить и запустить готовые пакеты Windows или macOS
+    env:
+      PACKAGE_SMOKE_ARTIFACTS: '{{.ARTIFACT_DIR | default .DIST_DIR}}'
+      PACKAGE_SMOKE_VERSION: '{{.APP_VERSION}}'
+      PACKAGE_SMOKE_APP: '{{.APP_NAME}}'
+      PACKAGE_SMOKE_PRODUCT: '{{.PRODUCT_NAME}}'
+    cmds:
+      - '{{if eq OS "windows"}}python{{else}}python3{{end}} scripts/smoke-package.py'
+
   smoke:desktop:
     summary: Linux — запустить окно как из меню, через пользовательский systemd (BIN — по умолчанию /usr/bin/desktop-app, SECONDS — 8)
     # Окно на несколько секунд появится на экране. На macOS и Windows такой

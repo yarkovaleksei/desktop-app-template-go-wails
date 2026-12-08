@@ -48,6 +48,7 @@ wails3 task dev
 | `wails3 task check:docs`, `wails3 task docs:map` | Check docs and the code map; regenerate the map |
 | `wails3 task smoke` | Run the built binary and check that the window opened |
 | `wails3 task smoke:desktop` | Linux: run the installed application as if from the menu |
+| `wails3 task smoke:package` | Windows and macOS: check installation and startup from built packages |
 | `wails3 task package` | All packages for the current OS in `bin/` |
 | `wails3 task release:collect` | Packages under release names and the checksum file in `dist/` |
 | `wails3 task release:plan`, `wails3 task release:verify`, `wails3 task release:promote` | State before a release, draft verification, publishing |

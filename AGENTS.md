@@ -90,6 +90,7 @@ wails3 task check:docs      # ссылки, пути и задачи в доку
 wails3 task docs:map        # перегенерировать docs/code-map.md
 wails3 task build           # бинарь текущей ОС в bin/
 wails3 task smoke           # собранный бинарь открыл окно, фронтенд ответил
+wails3 task smoke:package   # Windows и macOS: установка и запуск готовых пакетов
 wails3 task package         # все пакеты текущей ОС в bin/
 wails3 task release:plan    # только чтение: готово ли к выпуску
 ```

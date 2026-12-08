@@ -48,6 +48,7 @@ wails3 task dev
 | `wails3 task check:docs`, `wails3 task docs:map` | Проверить документы и карту кода; перегенерировать карту |
 | `wails3 task smoke` | Запустить собранный бинарь и проверить, что окно открылось |
 | `wails3 task smoke:desktop` | Linux: запустить установленное приложение как из меню |
+| `wails3 task smoke:package` | Windows и macOS: проверить установку и запуск готовых пакетов |
 | `wails3 task package` | Все пакеты текущей ОС в `bin/` |
 | `wails3 task release:collect` | Пакеты под именами выпуска и файл сумм в `dist/` |
 | `wails3 task release:plan`, `wails3 task release:verify`, `wails3 task release:promote` | Состояние перед выпуском, сверка черновика, публикация |

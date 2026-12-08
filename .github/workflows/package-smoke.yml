@@ -1,0 +1,80 @@
+# Проверяет установку и запуск готовых пакетов из завершённого прогона release.
+name: package-smoke
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_run_id:
+        description: Номер успешного прогона release
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  smoke:
+    name: package-smoke (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Проверить прогон выпуска
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_RUN_ID: ${{ inputs.release_run_id }}
+        run: |
+          if [[ ! "$RELEASE_RUN_ID" =~ ^[0-9]+$ ]]; then
+            echo "Нужен числовой номер прогона release"
+            exit 1
+          fi
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RELEASE_RUN_ID" \
+            --jq 'select(.path == ".github/workflows/release.yml" and .event == "push" and .conclusion == "success") | .head_branch')
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Нужен успешный прогон release по тегу vX.Y.Z в этом репозитории"
+            exit 1
+          fi
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-${{ runner.os }}
+          path: .task/release-artifact
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.release_run_id }}
+
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: wails3
+        run: |
+          version=$(go list -m -f '{{.Version}}' github.com/wailsapp/wails/v3)
+          go install "github.com/wailsapp/wails/v3/cmd/wails3@$version"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Установка и запуск готовых пакетов
+        env:
+          PACKAGE_VERSION: ${{ steps.release.outputs.version }}
+        run: wails3 task smoke:package APP_VERSION="$PACKAGE_VERSION" ARTIFACT_DIR=.task/release-artifact
+
+      - name: Отчёты проверки пакетов
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: package-smoke-${{ runner.os }}
+          path: .task/smoke-package/
+          if-no-files-found: ignore
+          include-hidden-files: true
+          retention-days: 14
