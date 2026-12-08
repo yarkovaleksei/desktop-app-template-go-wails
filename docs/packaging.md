@@ -34,7 +34,7 @@
 
 ## Как пакет знает свой формат
 
-- **deb, rpm, Arch.** Бинарь один на три пакета; формат лежит в файле-метке `/usr/share/desktop-app/package-format` (`deb`, `rpm` или `archlinux`), его ставит пакет. Метки — `build/linux/nfpm/package-format/`.
+- **deb, rpm, Arch.** Бинарь один на три пакета; формат лежит в файле-метке `/usr/share/desktop-app/package-format` (`deb`, `rpm` или `arch`), его ставит пакет. Метки — `build/linux/nfpm/package-format/`. Имя формата для nfpm — `archlinux`.
 - **AppImage, NSIS, exe, dmg.** Формат вшит при сборке: `-X main.packageFormat=<формат>`; переменная `PACKAGE_FORMAT` в задачах `build/linux/Taskfile.yml`, `build/windows/Taskfile.yml`, `build/darwin/Taskfile.yml`.
 
 `desktop-app --version` печатает формат последним полем: `Desktop App 1.2.3 (linux/amd64; deb)`; `source` — сборка из исходников. Согласованность меток и форматов проверяет `internal/archtest/packaging_test.go`.
@@ -101,7 +101,7 @@
 | --- | --- | --- |
 | deb | `dpkg-deb -I` (версия, зависимости), `dpkg-deb -c` (файлы) | после установки `desktop-app --version` — `deb` |
 | rpm | `rpm -qpl` или `7z x` и `cpio -it` | `rpm` |
-| Arch | `tar -tf` (`zstd`) и `.PKGINFO` | `archlinux` |
+| Arch | `tar -tf` (`zstd`) и `.PKGINFO` | `arch` |
 | AppImage | `./<файл>.AppImage --appimage-extract` | `./<файл>.AppImage --version` — `appimage` |
 | NSIS | `7z l` | после установки — `nsis` |
 | exe | — | `desktop-app.exe --version` — `exe` |
